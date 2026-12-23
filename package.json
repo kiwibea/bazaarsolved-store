@@ -1,0 +1,12 @@
+{
+  "name": "bazaar-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live Hypixel SkyBlock Bazaar flip scanner using instant-buy/instant-sell flow and order-book spreads.",
+  "scripts": {
+    "start": "bun run src/server.js",
+    "dev": "bun --watch src/server.js",
+    "test": "bun test"
+  }
+}

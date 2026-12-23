@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account Dashboard — BazaarSolved</title>
+    <meta
+      name="description"
+      content="Sign in to your BazaarSolved account to buy a license, download the mod jar, manage your Minecraft username, and check your whitelist access."
+    >
+    <meta name="theme-color" content="#070b09">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body id="top">
+    <div class="bg" aria-hidden="true">
+      <div class="bg-blob blob-a"></div>
+      <div class="bg-blob blob-b"></div>
+      <div class="bg-blob blob-c"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-wrap">
+      <nav class="nav container" aria-label="Main">
+        <a class="brand" href="index.html" aria-label="BazaarSolved home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#56ffa3"></stop>
+                  <stop offset="1" stop-color="#11d66b"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="#08110c" stroke="rgba(43,255,136,.45)"></rect>
+              <circle cx="20" cy="20" r="12" fill="none" stroke="url(#brand-g)" stroke-opacity=".22" stroke-width="1.5"></circle>
+              <path d="M9 25.5 L16.2 18.3 L20.6 22.4 L29 12.5" fill="none" stroke="url(#brand-g)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M24.2 12.5 H29 V17.3" fill="none" stroke="url(#brand-g)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">BazaarSolved</span>
+            <span class="brand-sub">Account dashboard</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#inside">Inside</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="dashboard.html" aria-current="page">Dashboard</a>
+          <a class="btn btn-sm btn-primary" href="index.html#pricing">Get BazaarSolved</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="dashboard-page container">
+        <div class="dashboard-wrap">
+          <div class="whitelist-msg dashboard-alert" id="dashboard-alert" role="status" hidden></div>
+
+          <div id="auth-view">
+            <header class="dashboard-head">
+              <p class="kicker">Account access</p>
+              <h1>Your BazaarSolved <span class="grad">account.</span></h1>
+              <p class="dashboard-lede">
+                Sign in or create an account with your email, password, and Minecraft Java username.
+                Your dashboard keeps your license, jar download, and whitelisted username in one place.
+              </p>
+            </header>
+
+            <div class="dashboard-grid">
+              <article class="card account-card">
+                <div class="account-tabs" role="tablist" aria-label="Account">
+                  <button class="account-tab is-active" type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="login-form" data-auth-tab="login">Sign in</button>
+                  <button class="account-tab" type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="signup-form" tabindex="-1" data-auth-tab="signup">Create account</button>
+                </div>
+
+                <form class="account-form" id="login-form" role="tabpanel" aria-labelledby="tab-login">
+                  <h2>Welcome back</h2>
+                  <div class="field">
+                    <label for="login-email">Email</label>
+                    <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+                  </div>
+                  <div class="field">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200" placeholder="Your password">
+                  </div>
+                  <p class="account-forgot-line">
+                    <button class="account-link-btn" id="forgot-btn" type="button" aria-expanded="false" aria-controls="forgot-panel">Forgot password?</button>
+                  </p>
+                  <div class="account-forgot" id="forgot-panel" hidden>
+                    <p>Enter the email address on your BazaarSolved account. We will send a one-time reset link by email. The link expires after 60 minutes and works once. Resetting your password signs out all signed-in devices.</p>
+                    <div class="account-forgot-form">
+                      <div class="field">
+                        <label for="forgot-email">Account email</label>
+                        <input id="forgot-email" name="forgotEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+                      </div>
+                      <button class="btn btn-secondary" id="forgot-submit" type="button">Email reset link</button>
+                    </div>
+                    <p class="whitelist-msg" id="forgot-msg" role="status" hidden></p>
+                    <p class="dashboard-fine">
+                      <a data-support-link href="#" hidden>Contact support</a>
+                      <span data-support-fallback>Did not get an email? Use the support contact on your Stripe receipt or the <a href="terms.html#contact">contact page</a>.</span>
+                    </p>
+                  </div>
+                  <p class="whitelist-msg is-error" id="login-error" role="alert" hidden></p>
+                  <button class="btn btn-primary btn-lg" id="login-submit" type="submit">Sign in</button>
+                </form>
+
+                <form class="account-form" id="signup-form" role="tabpanel" aria-labelledby="tab-signup" hidden>
+                  <h2>Create your account</h2>
+                  <div class="field">
+                    <label for="signup-email">Email</label>
+                    <input id="signup-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+                    <span class="field-hint">We send a verification link here. Verify it before checkout so order and password emails reach you.</span>
+                  </div>
+                  <div class="field">
+                    <label for="signup-password">Password</label>
+                    <input id="signup-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="200" placeholder="At least 8 characters">
+                    <span class="field-hint">Use a password you do not use anywhere else.</span>
+                  </div>
+                  <div class="field">
+                    <label for="signup-username">Minecraft Java username</label>
+                    <input id="signup-username" name="minecraftUsername" type="text" autocomplete="off" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Your in-game name">
+                    <span class="field-hint">The username the mod checks. You can change it later in your dashboard. One license covers one username.</span>
+                  </div>
+                  <p class="whitelist-msg is-error" id="signup-error" role="alert" hidden></p>
+                  <button class="btn btn-primary btn-lg" id="signup-submit" type="submit">Create account</button>
+                  <p class="dashboard-fine">By creating an account you agree to the <a href="terms.html#terms">Terms of Sale</a> and <a href="terms.html#privacy">Privacy Policy</a>. All sales are final.</p>
+                </form>
+              </article>
+
+              <aside class="card how-access">
+                <h2>How access works</h2>
+                <ol class="whitelist-steps">
+                  <li><b>Create an account</b>Use your email, a password, and your Minecraft Java username.</li>
+                  <li><b>Buy from your dashboard</b>Accept the ban-risk and terms statements, then pay through Stripe Checkout.</li>
+                  <li><b>Install from your dashboard</b>After payment, your license and jar download appear. Your Minecraft username is whitelisted automatically.</li>
+                  <li><b>Play and stay in sync</b>If you change your Minecraft username, update it in the dashboard. One license covers one username.</li>
+                </ol>
+              </aside>
+            </div>
+          </div>
+
+          <div id="dashboard-view" hidden>
+            <header class="dashboard-head dashboard-head-row">
+              <div>
+                <p class="kicker">Account dashboard</p>
+                <h1>Welcome back, <span class="grad" id="dashboard-username">player</span>.</h1>
+                <p class="dashboard-lede">Signed in as <b id="dashboard-email"></b>. Your license, jar download, and Minecraft access are below.</p>
+              </div>
+              <button class="btn btn-ghost" id="sign-out" type="button">Sign out</button>
+            </header>
+
+            <div class="dashboard-grid">
+              <div class="dashboard-col">
+                <article class="card license-card">
+                  <div class="license-head">
+                    <h2>Mod access</h2>
+                    <span class="license-status" id="access-status">Checking</span>
+                  </div>
+                  <h3 id="access-title">Loading your access…</h3>
+                  <p id="access-copy">Checking your license and whitelist status.</p>
+                  <p class="whitelist-msg is-error" id="download-error" role="alert" hidden></p>
+                  <div class="dashboard-actions">
+                    <button class="btn btn-primary btn-lg btn-block" id="download-btn" type="button" hidden>Download BazaarSolved jar</button>
+                  </div>
+                  <p class="dashboard-fine" id="disabled-support" hidden>
+                    Need help with a disabled license?
+                    <a data-support-link href="#" hidden>Contact support</a>
+                    <span data-support-fallback>Use the support contact on your Stripe receipt.</span>
+                  </p>
+                  <div class="license-facts" id="license-facts" hidden>
+                    <div class="account-row"><span>Whitelisted username</span><b id="access-linked">—</b></div>
+                    <div class="account-row"><span>License status</span><b id="license-state">—</b></div>
+                  </div>
+                </article>
+
+                <article class="card license-card" id="verify-card" hidden>
+                  <div class="license-head">
+                    <h2>Verify your email</h2>
+                    <span class="license-status is-warn">Needed</span>
+                  </div>
+                  <p>
+                    We sent a verification link to <b id="verify-email">your email address</b>. Open the link in
+                    that email before you buy BazaarSolved. A verified address keeps purchase confirmations and
+                    password reset links working.
+                  </p>
+                  <p class="whitelist-msg" id="verify-msg" role="status" hidden></p>
+                  <div class="dashboard-actions">
+                    <button class="btn btn-secondary btn-block" id="verify-resend" type="button">Resend verification email</button>
+                  </div>
+                  <form class="account-form account-minecraft" id="verify-email-form">
+                    <div class="field">
+                      <label for="verify-new-email">Wrong email? Change it</label>
+                      <input id="verify-new-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+                      <span class="field-hint">Enter the correct address. We send a new verification link there. Your password is required.</span>
+                    </div>
+                    <div class="field">
+                      <label for="verify-password">Account password</label>
+                      <input id="verify-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200" placeholder="Your password">
+                    </div>
+                    <p class="whitelist-msg" id="verify-change-msg" role="status" hidden></p>
+                    <button class="btn btn-ghost" id="verify-change-submit" type="submit">Change email and resend link</button>
+                  </form>
+                  <p class="dashboard-fine">
+                    Still need help?
+                    <a data-support-link href="#" hidden>Contact support</a>
+                    <span data-support-fallback>Use the support contact or the <a href="terms.html#contact">contact page</a>.</span>
+                  </p>
+                </article>
+
+                <article class="card license-card" id="buy-card" hidden>
+                  <div class="license-head">
+                    <h2>Get BazaarSolved</h2>
+                    <span class="license-status is-active"><span data-price>$24.99 USD</span> once</span>
+                  </div>
+                  <p>
+                    One payment, lifetime access for one Minecraft username. Secure checkout is handled
+                    by Stripe. After payment you return to this dashboard to download the jar, and your
+                    Minecraft username is whitelisted automatically. All sales are final. If something
+                    is wrong with delivery, contact support first so we can fix it.
+                  </p>
+                  <div class="dialog-acks">
+                    <label class="dialog-ack" for="ack-rules">
+                      <input type="checkbox" id="ack-rules">
+                      <span>I understand that automation breaks Hypixel rules and can get my account banned.</span>
+                    </label>
+                    <label class="dialog-ack" for="ack-terms">
+                      <input type="checkbox" id="ack-terms">
+                      <span>I agree to the <a href="terms.html#terms" target="_blank" rel="noopener">Terms of Sale</a> and the <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy Policy</a>. I understand that <a href="terms.html#refunds" target="_blank" rel="noopener">all sales are final with no refunds</a>, and that a payment dispute disables access while it is reviewed.</span>
+                    </label>
+                  </div>
+                  <p class="whitelist-msg is-error" id="buy-error" role="alert" hidden></p>
+                  <div class="dashboard-actions">
+                    <button class="btn btn-primary btn-lg btn-block" id="buy-btn" type="button" disabled>Continue to checkout — <span data-price>$24.99 USD</span></button>
+                  </div>
+                  <p class="dashboard-fine">
+                    Digital download. Requires Minecraft 26.2, Fabric Loader, Fabric API, and Java 25.
+                    Sandbox use only. Checkout trouble?
+                    <a data-support-link href="terms.html#contact" hidden>Contact support</a>
+                    <span data-support-fallback>Use the <a href="terms.html#contact">contact page</a>.</span>
+                  </p>
+                </article>
+              </div>
+
+              <aside class="dashboard-col">
+                <article class="card account-card">
+                  <h2>Account details</h2>
+                  <div class="account-rows">
+                    <div class="account-row"><span>Email</span><b id="account-email">—</b></div>
+                    <div class="account-row"><span>Minecraft username</span><b id="account-username">—</b></div>
+                    <div class="account-row" id="account-uuid-row" hidden><span>Minecraft UUID</span><b id="account-uuid">—</b></div>
+                  </div>
+                  <form class="account-form account-minecraft" id="minecraft-form">
+                    <div class="field">
+                      <label for="minecraft-username">Change Minecraft username</label>
+                      <input id="minecraft-username" name="minecraftUsername" type="text" autocomplete="off" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Your in-game name">
+                      <span class="field-hint">
+                        If you rename your Minecraft account, enter the new Java username here. Your
+                        active license and whitelist entry move to it. A username already linked to
+                        another account or license is refused.
+                      </span>
+                    </div>
+                    <p class="whitelist-msg" id="minecraft-msg" role="status" hidden></p>
+                    <button class="btn btn-ghost" id="minecraft-submit" type="submit">Update Minecraft username</button>
+                  </form>
+                </article>
+
+                <article class="card how-access">
+                  <h2>How access works</h2>
+                  <ol class="whitelist-steps">
+                    <li><b>Account and license</b>Your license is linked to this account after Stripe confirms payment.</li>
+                    <li><b>Minecraft username</b>The whitelist server allows the username saved in this dashboard while your license is active.</li>
+                    <li><b>In Minecraft</b>Install Fabric for 26.2 and put BazaarSolved and Fabric API in your mods folder. The mod checks your username and unlocks when it is whitelisted.</li>
+                    <li><b>Keep it in sync</b>Changed your Minecraft name? Update it here before you next launch Minecraft. All sales are final, and refunds or disputes disable access.</li>
+                  </ol>
+                  <p class="dashboard-fine">
+                    Need help with an order or access?
+                    <a data-support-link href="#" hidden>Contact support</a>
+                    <span data-support-fallback>Use the support contact on your Stripe receipt.</span>
+                  </p>
+                  <p class="portal-line" data-portal-wrap hidden><a data-portal-link href="#" target="_blank" rel="noopener">Open the Stripe billing portal for receipts →</a></p>
+                </article>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <div class="footer-top">
+        <a class="brand" href="index.html" aria-label="BazaarSolved home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="#08110c" stroke="rgba(43,255,136,.45)"></rect>
+              <path d="M9 25.5 L16.2 18.3 L20.6 22.4 L29 12.5" fill="none" stroke="#2bff88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M24.2 12.5 H29 V17.3" fill="none" stroke="#2bff88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="brand-copy"><span class="brand-name">BazaarSolved</span><span class="brand-sub">Your Bazaar, solved.</span></span>
+        </a>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="terms.html#terms">Terms</a>
+          <a href="terms.html#refunds">Refunds</a>
+          <a href="terms.html#privacy">Privacy</a>
+          <a href="terms.html#contact">Contact</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        BazaarSolved is a client-side Fabric mod for Hypixel SkyBlock. Automation breaks Hypixel
+        rules and can get your account banned. Use macro, flipper, and death sync features only in
+        your own sandbox. This is a pre-release build; some flows still need in-game testing. All
+        sales are final. Not affiliated with Hypixel, Mojang, or Microsoft.
+      </p>
+      <p class="copyright">© 2026 BazaarSolved. All rights reserved.</p>
+    </footer>
+
+    <script src="site-config.js"></script>
+    <script src="commerce.js"></script>
+    <script src="app.js"></script>
+    <script src="account.js"></script>
+  </body>
+</html>

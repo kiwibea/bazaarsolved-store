@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BazaarSolved — Hypixel SkyBlock Bazaar Toolkit</title>
+    <meta
+      name="description"
+      content="BazaarSolved is a client-side Fabric mod for Hypixel SkyBlock Bazaar trading: a live order HUD, smart auto-relist, auto-flipper, death sync, and a tax-aware flip finder."
+    >
+    <meta name="theme-color" content="#070b09">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body id="top">
+    <div class="bg" aria-hidden="true">
+      <div class="bg-blob blob-a"></div>
+      <div class="bg-blob blob-b"></div>
+      <div class="bg-blob blob-c"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-wrap">
+      <nav class="nav container" aria-label="Main">
+        <a class="brand" href="#top" aria-label="BazaarSolved home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="34" height="34" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#56ffa3"></stop>
+                  <stop offset="1" stop-color="#11d66b"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="#08110c" stroke="rgba(43,255,136,.45)"></rect>
+              <circle cx="20" cy="20" r="12" fill="none" stroke="url(#brand-g)" stroke-opacity=".22" stroke-width="1.5"></circle>
+              <path d="M9 25.5 L16.2 18.3 L20.6 22.4 L29 12.5" fill="none" stroke="url(#brand-g)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M24.2 12.5 H29 V17.3" fill="none" stroke="url(#brand-g)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">BazaarSolved</span>
+            <span class="brand-sub">Minecraft 26.2</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#features">Features</a>
+          <a href="#inside">Inside</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a class="btn btn-sm btn-primary" href="#pricing">Get BazaarSolved</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero container">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Hypixel SkyBlock · Fabric client mod</p>
+          <h1>Your Bazaar, <span class="grad">solved.</span></h1>
+          <p class="lede">
+            Live order tracking, sharp re-quote calls, and an auto-flipper built for one job:
+            keeping your coins working while you play. One jar. Total control.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#pricing">Get lifetime access</a>
+            <a class="btn btn-ghost btn-lg" href="#inside">See it in action</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>Live price refresh</dt>
+              <dd>5s</dd>
+            </div>
+            <div>
+              <dt>Order slots</dt>
+              <dd>14–28</dd>
+            </div>
+            <div>
+              <dt>Re-quote grid</dt>
+              <dd>0.1</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" role="img" aria-label="Preview of the BazaarSolved order HUD with sample orders, fill bars, and a session profit chart.">
+          <div class="mock-window">
+            <div class="mock-bar">
+              <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mock-title">BazaarSolved <span>·</span> Orders</span>
+              <span class="mock-live"><i aria-hidden="true"></i> prices <b data-live-seconds>2s</b></span>
+            </div>
+
+            <div class="hud">
+              <div class="hud-accent" aria-hidden="true"></div>
+              <div class="hud-head">
+                <span class="hud-logo" aria-hidden="true"></span>
+                <span class="hud-title"><b>BAZAAR</b><em>SOLVED</em></span>
+                <span class="hud-pill">● PRICES <b data-live-seconds>2s</b></span>
+              </div>
+              <div class="hud-chips">
+                <span class="chip chip-green">SESSION +4.82M</span>
+                <span class="chip">2 TO CLAIM</span>
+                <span class="chip chip-auto">MACRO ON</span>
+                <span class="chip chip-auto">FLIPPER ON</span>
+              </div>
+              <article class="hud-order">
+                <div class="order-top">
+                  <span class="side side-buy">BUY</span>
+                  <span class="order-item">Enchanted Diamond <small>× 4,096</small></span>
+                  <span class="state state-ok">TOP</span>
+                </div>
+                <div class="order-meta">
+                  <span>@ 1,248.4</span><span>tied 5.11M</span><span class="ok">fill 68% · soon</span><span>exp 21h</span>
+                </div>
+                <div class="bar"><i style="width:68%"></i></div>
+                <div class="order-chips"><span>RE-QUOTE 1,248.5</span><span class="ok">+38.2k / 24h</span></div>
+              </article>
+              <article class="hud-order">
+                <div class="order-top">
+                  <span class="side side-sell">SELL</span>
+                  <span class="order-item">Enchanted Quartz <small>× 8,192</small></span>
+                  <span class="state state-sell">QUEUE 3</span>
+                </div>
+                <div class="order-meta">
+                  <span>@ 512.1</span><span>offer 4.19M</span><span class="ok">fill 91% · quick</span><span>exp 14h</span>
+                </div>
+                <div class="bar"><i style="width:91%"></i></div>
+                <div class="order-chips"><span>QUEUE 3</span><span class="ok">FILL 91%</span></div>
+              </article>
+              <article class="hud-order hud-order-urgent">
+                <div class="order-top">
+                  <span class="side side-sell">SELL</span>
+                  <span class="order-item">Enchanted Lapis <small>× 2,048</small></span>
+                  <span class="state state-warn">UNDERCUT</span>
+                </div>
+                <div class="order-meta">
+                  <span>@ 64.8</span><span>offer 132.7k</span><span class="warn">relist ready</span><span>exp 06h</span>
+                </div>
+                <div class="bar bar-warn"><i style="width:44%"></i></div>
+                <div class="order-chips"><span class="warn">AUTO-RELIST</span><span>RE-QUOTE 64.7</span></div>
+              </article>
+            </div>
+          </div>
+
+          <aside class="float-card float-profit" aria-hidden="true">
+            <span class="float-label">Session profit</span>
+            <strong>+12.48M</strong>
+            <svg viewBox="0 0 140 38" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 31 L18 27 L32 29 L48 21 L64 24 L80 15 L96 18 L112 9 L138 4 L138 38 L2 38 Z" fill="rgba(43,255,136,.12)"></path>
+              <path d="M2 31 L18 27 L32 29 L48 21 L64 24 L80 15 L96 18 L112 9 L138 4" fill="none" stroke="#2bff88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="float-rate">+17.9M / hour</span>
+          </aside>
+        </div>
+      </section>
+
+      <section class="ticker container reveal" aria-label="Feature summary">
+        <span>Order HUD</span><i></i>
+        <span>Auto-relist</span><i></i>
+        <span>Auto-flipper</span><i></i>
+        <span>Death sync</span><i></i>
+        <span>Flip finder</span><i></i>
+        <span>Queue check</span><i></i>
+        <span>Session chart</span>
+      </section>
+
+      <section class="section container" id="features">
+        <div class="section-head reveal">
+          <p class="kicker">The toolkit</p>
+          <h2>Everything the Bazaar throws at you, <span class="grad-soft">handled.</span></h2>
+                      <p>Six systems in one pre-release client. Watch the numbers, or let BazaarSolved do the clicking.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card bento-wide reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 9h10M7 13h6M7 17h4"></path></svg>
+            </div>
+            <div class="bento-copy">
+              <span class="tag">Live order HUD</span>
+              <h3>Your whole book, in one sharp panel.</h3>
+              <p>
+                Fill progress, coins tied up, expiry countdowns, undercut alerts, re-quote hints, and
+                live price freshness. The HUD switches to a dense two-column view when your order list
+                gets long, so nothing important drops off screen.
+              </p>
+            </div>
+            <div class="bento-art" aria-hidden="true">
+              <div class="mini-row">
+                <span class="side side-buy">BUY</span>
+                <span class="mini-name">Enchanted Diamond</span>
+                <span class="mini-ok">TOP</span>
+              </div>
+              <div class="mini-bar"><i style="width:68%"></i></div>
+              <div class="mini-row">
+                <span class="side side-sell">SELL</span>
+                <span class="mini-name">Enchanted Quartz</span>
+                <span class="mini-ok">FILL 91%</span>
+              </div>
+              <div class="mini-bar"><i style="width:91%"></i></div>
+              <div class="mini-row">
+                <span class="side side-sell">SELL</span>
+                <span class="mini-name">Enchanted Lapis</span>
+                <span class="mini-warn">UNDERCUT</span>
+              </div>
+              <div class="mini-bar mini-bar-warn"><i style="width:44%"></i></div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3.9"></path><path d="M4 4v4h4"></path><path d="M4 13a8 8 0 0 0 14.9 3.9"></path><path d="M20 20v-4h-4"></path></svg>
+            </div>
+            <span class="tag">Auto-relist macro</span>
+            <h3>Outbid? Undercut? Fixed.</h3>
+            <p>
+              Cancels stale orders and re-quotes at your chosen step: highest bid plus offset for
+              BUYs, best ask minus offset for SELLs. Includes top-price queue checks and a second-click
+              safety gate before it turns on.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h11l-3-3"></path><path d="M20 17H9l3 3"></path><path d="M4 7v5M20 17v-5"></path></svg>
+            </div>
+            <span class="tag">Auto-flipper</span>
+            <h3>Flip pairs that keep moving.</h3>
+            <p>
+              Opens fast BUY orders for ranked items, lists Flip Order SELL offers, handles partial
+              fills, claims finished sells, and relists undercut offers at 0.1 under the best ask.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path><circle cx="12" cy="12" r="4"></circle></svg>
+            </div>
+            <span class="tag">Death sync</span>
+            <h3>Death should not freeze your data.</h3>
+            <p>
+              After a SkyBlock death and respawn, BazaarSolved keeps opening, scanning, and closing
+              Manage Orders, even while you are focused and with automation off. Fresh book, fewer
+              blind spots.
+            </p>
+          </article>
+
+          <article class="card bento-wide reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 18 L9 12 L13 15 L20 6"></path><path d="M15 6h5v5"></path></svg>
+            </div>
+            <div class="bento-copy">
+              <span class="tag">Flip finder + risk guard</span>
+              <h3>Rank the spread. Skip the trap.</h3>
+              <p>
+                Scores flippable items by after-tax margin, profit per unit, and real two-sided flow.
+                Set your own spread limit, tune the policy, or hide flagged books when a market looks
+                wide and thin.
+              </p>
+            </div>
+            <div class="bento-art flip-preview" aria-hidden="true">
+              <div class="flip-row flip-head"><span>Item</span><span>Buy</span><span>Sell</span><span>Margin</span></div>
+              <div class="flip-row"><span>Enchanted Diamond</span><span>1,248.5</span><span>1,274.0</span><span class="ok">2.0%</span></div>
+              <div class="flip-row"><span>Enchanted Quartz</span><span>512.1</span><span>524.3</span><span class="ok">2.3%</span></div>
+              <div class="flip-row"><span>Enchanted Lapis</span><span>64.8</span><span>66.9</span><span class="ok">3.1%</span></div>
+            </div>
+          </article>
+
+          <article class="card bento-half reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"></path><path d="M7 15l4-5 3 3 5-7"></path></svg>
+            </div>
+            <span class="tag">Session profit</span>
+            <h3>See what your session really earned.</h3>
+            <p>
+              Realized profit, coins per hour, and a live session chart. Track performance without a
+              spreadsheet or a second screen.
+            </p>
+          </article>
+
+          <article class="card bento-half reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"></path><circle cx="17" cy="17" r="2.5"></circle></svg>
+            </div>
+            <span class="tag">Control panel</span>
+            <h3>Tune every number your way.</h3>
+            <p>
+              Spread limit, offsets, flip budget, pair target, tax, turbo cycle, queue check, and more.
+              Every value opens a type-or-slide editor, with hover help on every control.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="inside">
+        <div class="section-head reveal">
+          <p class="kicker">Inside the client</p>
+          <h2>One jar. <span class="grad-soft">Total control.</span></h2>
+          <p>Press N and everything is there. Click a tab to preview the three main views.</p>
+        </div>
+
+        <div class="showcase card reveal">
+          <div class="tabs" role="tablist" aria-label="Client views">
+            <button class="tab is-active" id="tab-hud" type="button" role="tab" aria-selected="true" aria-controls="panel-hud">Order HUD</button>
+            <button class="tab" id="tab-panel" type="button" role="tab" aria-selected="false" aria-controls="panel-panel" tabindex="-1">Control panel</button>
+            <button class="tab" id="tab-flips" type="button" role="tab" aria-selected="false" aria-controls="panel-flips" tabindex="-1">Flip finder</button>
+          </div>
+
+          <div class="tab-panel is-active" id="panel-hud" role="tabpanel" aria-labelledby="tab-hud">
+            <div class="panel-grid">
+              <div class="panel-copy">
+                <h3>Read the book in one look.</h3>
+                <p>Clean chips tell you what needs action now: top price, fill chance, queue, re-quote, and blocked relists.</p>
+                <ul class="checks">
+                  <li>Fill-aware estimates with confidence</li>
+                  <li>Re-quote hints with profit change</li>
+                  <li>Undercut and outbid highlights</li>
+                  <li>Compact cards on small GUIs</li>
+                </ul>
+              </div>
+              <div class="panel-art" aria-hidden="true">
+                <div class="mock-panel-card">
+                  <div class="mock-panel-head"><span>BAZAAR<em>SOLVED</em></span><span class="hud-pill">● PRICES 1s</span></div>
+                  <div class="mock-panel-grid">
+                    <div class="mock-tile"><small>BUY</small><strong>Enchanted Diamond</strong><span class="ok">TOP · fill 68%</span><div class="bar"><i style="width:68%"></i></div></div>
+                    <div class="mock-tile"><small>SELL</small><strong>Enchanted Quartz</strong><span class="ok">QUEUE 3 · fill 91%</span><div class="bar"><i style="width:91%"></i></div></div>
+                    <div class="mock-tile mock-tile-warn"><small>SELL</small><strong>Enchanted Lapis</strong><span class="warn">UNDERCUT · relist ready</span><div class="bar bar-warn"><i style="width:44%"></i></div></div>
+                    <div class="mock-tile"><small>BUY</small><strong>Enchanted Redstone</strong><span>WAITING · fill 22%</span><div class="bar"><i style="width:22%"></i></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
+            <div class="panel-grid">
+              <div class="panel-copy">
+                <h3>Your policy, on your terms.</h3>
+                <p>Automation stays off at every launch. Switching it on takes a second click, and every setting is saved locally.</p>
+                <ul class="checks">
+                  <li>Second-click confirmation gates</li>
+                  <li>Type-or-slide numeric editors</li>
+                  <li>Hover help on every control</li>
+                  <li>Reset restores safe defaults</li>
+                </ul>
+              </div>
+              <div class="panel-art" aria-hidden="true">
+                <div class="mock-panel-card">
+                  <div class="mock-panel-head"><span>CONTROL <em>PANEL</em></span><span class="hud-pill">SANDBOX ONLY</span></div>
+                  <div class="mock-switches">
+                    <div class="mock-switch"><span><b>AUTO-RELIST</b><small>macro · armed with confirm</small></span><i></i></div>
+                    <div class="mock-switch is-on"><span><b>AUTO-FLIPPER</b><small>flip pairs · relist undercuts</small></span><i></i></div>
+                  </div>
+                  <div class="mock-policy">
+                    <div><small>MIN MARGIN</small><b>1%</b></div>
+                    <div><small>MIN PROFIT</small><b>0.1</b></div>
+                    <div><small>MIN FLOW</small><b>1/h</b></div>
+                    <div><small>TOP TARGETS</small><b>28</b></div>
+                    <div><small>TAX</small><b>1.25%</b></div>
+                    <div><small>SPREAD LIMIT</small><b>5x</b></div>
+                  </div>
+                  <div class="mock-toggles">
+                    <span class="chip chip-on">SELL RELIST ON</span>
+                    <span class="chip chip-on">QUEUE CHECK ON</span>
+                    <span class="chip">FOCUSED SYNC OFF</span>
+                    <span class="chip chip-on">RISKY FLIPS ON</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-flips" role="tabpanel" aria-labelledby="tab-flips" hidden>
+            <div class="panel-grid">
+              <div class="panel-copy">
+                <h3>Top picks from the live book.</h3>
+                <p>See ranked flips before you commit coins. Modes include normal and turbo cycling, with risk flags when a book looks strange.</p>
+                <ul class="checks">
+                  <li>After-tax margin and expected profit</li>
+                  <li>Min margin, profit, and flow filters</li>
+                  <li>Wide-spread limit with no upper cap</li>
+                  <li>Top 5 picks in the flipper status</li>
+                </ul>
+              </div>
+              <div class="panel-art" aria-hidden="true">
+                <div class="mock-panel-card">
+                  <div class="mock-panel-head"><span>TOP <em>FLIPS</em></span><span class="hud-pill">LIVE RANKING</span></div>
+                  <div class="mock-flip-table">
+                    <div class="mock-flip-row mock-flip-head"><span>Item</span><span>Buy</span><span>Sell</span><span>Profit</span></div>
+                    <div class="mock-flip-row"><span>Enchanted Diamond</span><span>1,248.5</span><span>1,274.0</span><span class="ok">+1.14M</span></div>
+                    <div class="mock-flip-row"><span>Enchanted Quartz</span><span>512.1</span><span>524.3</span><span class="ok">+78.4k</span></div>
+                    <div class="mock-flip-row"><span>Enchanted Lapis</span><span>64.8</span><span>66.9</span><span class="ok">+2.1k</span></div>
+                    <div class="mock-flip-row"><span>Enchanted Redstone</span><span>19.7</span><span>20.8</span><span class="ok">+1.6k</span></div>
+                  </div>
+                  <p class="mock-note">Preview data. Real numbers come from the live Bazaar snapshot.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="how">
+        <div class="section-head reveal">
+          <p class="kicker">Up and running</p>
+          <h2>Three steps to a <span class="grad-soft">faster Bazaar.</span></h2>
+        </div>
+        <div class="steps">
+          <article class="card step reveal">
+            <span class="step-num">01</span>
+            <h3>Create your account and buy</h3>
+            <p>Open your <a href="dashboard.html">dashboard</a> and create an account with your email, password, and Minecraft Java username. Accept the warnings and terms, then pay through Stripe Checkout. Your license and jar download appear in the dashboard, and your Minecraft username is whitelisted automatically. One license covers one username.</p>
+          </article>
+          <article class="card step reveal">
+            <span class="step-num">02</span>
+            <h3>Drop the jar in</h3>
+            <p>Install Fabric for Minecraft 26.2. Put BazaarSolved, Fabric API, and the jar from your dashboard in your mods folder and launch. The mod checks your whitelisted username and unlocks for it.</p>
+          </article>
+          <article class="card step reveal">
+            <span class="step-num">03</span>
+            <h3>Open your orders and play</h3>
+            <p>Open Bazaar &gt; Manage Orders once so BazaarSolved can read your real orders. Use the HUD and hints, or switch on the relist macro and auto-flipper when you want.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="why">
+        <div class="why-grid">
+          <div class="why-copy reveal">
+            <p class="kicker">Why BazaarSolved</p>
+            <h2>Built for the Bazaar. <span class="grad-soft">Not a reskin.</span></h2>
+            <p>
+              BazaarSolved is its own client with its own Bazaar logic. Every rule, offset, and guard
+              comes from how the order book actually moves.
+            </p>
+            <div class="why-points">
+              <div><b>Purpose-built logic</b><span>Queue, flow, tax, and spread math made for SkyBlock Bazaar orders.</span></div>
+              <div><b>Guardrails first</b><span>Automation starts off every launch. Confirm gates and blocker banners stop bad clicks.</span></div>
+              <div><b>Local-first data</b><span>Orders, settings, and flip plans stay in your own config folder. Only your Minecraft username is sent for the whitelist check.</span></div>
+              <div><b>Tuned for 26.2</b><span>Native Fabric client mod for Minecraft 26.2 and Java 25.</span></div>
+            </div>
+          </div>
+          <aside class="card stat-card reveal" aria-label="Feature numbers">
+            <div class="stat-head"><span class="pulse-dot" aria-hidden="true"></span> Sandbox switches</div>
+            <div class="stat-row"><strong>5s</strong><span>live price polling while on SkyBlock</span></div>
+            <div class="stat-row"><strong>0.1</strong><span>coin re-quote and undercut step</span></div>
+            <div class="stat-row"><strong>28</strong><span>order slots supported with max perks</span></div>
+            <div class="stat-row"><strong>2</strong><span>clicks before automation turns ON</span></div>
+            <div class="stat-foot">Macro and flipper are OFF at every launch.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section container" id="pricing">
+        <div class="section-head reveal">
+          <p class="kicker">Pricing</p>
+          <h2>One payment. <span class="grad-soft">Lifetime access.</span></h2>
+          <p>No subscription and no per-feature paywall. Get the full client and future updates.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div class="price-badge">Founding price · Pre-release</div>
+            <div class="price-head">
+              <h3 data-product-name>BazaarSolved Lifetime</h3>
+              <p>For one player. All features, one jar.</p>
+            </div>
+            <div class="price-line">
+              <span class="price" data-price>$24.99 USD</span>
+              <span class="price-note">one-time payment</span>
+            </div>
+            <ul class="checks price-list">
+              <li>Live order HUD and alerts</li>
+              <li>Auto-relist macro with confirmation gate</li>
+              <li>Auto-flipper with flip pairs and claims</li>
+              <li>Death sync and optional focused sync</li>
+              <li>Flip finder, risk guard, and spread limit</li>
+              <li>Session profit tracking and chart</li>
+              <li>Full control panel with saved settings</li>
+              <li>Lifetime updates for Minecraft 26.2</li>
+            </ul>
+            <button class="btn btn-primary btn-lg btn-block" type="button" data-checkout><span data-checkout-label>Get BazaarSolved — $24.99 USD</span></button>
+            <p class="price-fine">Digital download. Requires Minecraft 26.2, Fabric Loader, Fabric API, and Java 25. Buy from your BazaarSolved account dashboard. After payment, Stripe returns you to the dashboard to download the jar, and your Minecraft username is whitelisted automatically. <strong>All sales are final — no refunds, except where the law requires one.</strong> <a href="terms.html#refunds">Refund policy</a>.</p>
+            <p class="whitelist-cta"><a href="dashboard.html">Already bought? Open your dashboard →</a></p>
+            <p class="portal-line" data-portal-wrap hidden><a data-portal-link href="#" target="_blank" rel="noopener">Open the Stripe billing portal for receipts →</a></p>
+          </article>
+
+          <aside class="side-stack">
+            <article class="card reveal">
+              <h3>What you need</h3>
+              <ul class="requirement-list">
+                <li><span>Minecraft</span><b>26.2</b></li>
+                <li><span>Mod loader</span><b>Fabric 0.20.1+</b></li>
+                <li><span>Dependency</span><b>Fabric API 0.161.2+</b></li>
+                <li><span>Java</span><b>25</b></li>
+                <li><span>Server</span><b>Hypixel SkyBlock</b></li>
+              </ul>
+            </article>
+            <article class="card release-card reveal">
+              <h3>Pre-release build</h3>
+              <p>
+                BazaarSolved is still being tested in live Minecraft. The HUD and menu drawing, a
+                complete automatic order placement, the Flip Order SELL and claim flows, the live
+                warning check, and turbo cycle are not fully verified in game yet. Test every flow
+                in a sandbox before you rely on it.
+              </p>
+            </article>
+            <article class="card notice-card reveal">
+              <h3>Sandbox use only — ban warning</h3>
+              <p>
+                BazaarSolved's macro and flipper are automation tools. Automation breaks Hypixel
+                rules and can get your account banned. Use them only in your own sandbox. Not
+                affiliated with Hypixel or Mojang.
+              </p>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section container" id="faq">
+        <div class="section-head reveal">
+          <p class="kicker">Questions</p>
+          <h2>Before you <span class="grad-soft">buy.</span></h2>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>What exactly does BazaarSolved do?</summary>
+            <p>It reads your Hypixel SkyBlock Bazaar orders from the Manage Orders screen and from chat, tracks fills, shows a live HUD, and ranks flips. Optional tools can automatically relist, flip, claim, and refresh your orders.</p>
+          </details>
+          <details>
+            <summary>Is it the same as other macro clients?</summary>
+            <p>No. BazaarSolved is its own client focused only on the Bazaar. It has its own order logic, interface, and code. It does not bundle farming, mining, or slayer scripts.</p>
+          </details>
+          <details>
+            <summary>Will it get my account banned?</summary>
+            <p>Automation is against Hypixel rules, can get your account banned, and any macro carries a ban risk. The macro and flipper are off at every launch and need a second click to start, but you use them at your own risk and only in your own sandbox. Death sync is ON by default and also opens and closes the Bazaar Manage Orders screen automatically; turn it off with <code>/bazaarsolved deathsync off</code>. With death sync, the macro, and the flipper off, BazaarSolved only tracks and advises.</p>
+          </details>
+          <details>
+            <summary>Is BazaarSolved fully tested yet?</summary>
+            <p>No. BazaarSolved is a pre-release build. The layout, click rules, and job state machines pass unit tests, but the in-game HUD and menu drawing, a complete automatic order placement, the Flip Order SELL offer and claim steps, the live warning-dialog check, and turbo cycle still need a full in-game test before release. Test all automation in a sandbox before you rely on it.</p>
+          </details>
+          <details>
+            <summary>Where is my data stored?</summary>
+            <p>Your orders, settings, session data, and flip plans stay in your local Minecraft config folder at <code>config/bazaar-radar/orders.json</code>. The mod does not upload that data to our servers. Website accounts use your email, password hash, and Minecraft username; the only data the mod sends is your Minecraft username, to check your whitelist status.</p>
+          </details>
+          <details>
+            <summary>Does it work while the window is unfocused?</summary>
+            <p>Yes. With automation ON, BazaarSolved keeps refreshing prices and can silently open and close Manage Orders while you are tabbed out. Death sync also works while focused after a SkyBlock death. You can turn each behavior off in the menu.</p>
+          </details>
+          <details>
+            <summary>Can I change the prices, limits, and strategy?</summary>
+            <p>Yes. Set min margin, min profit, min flow, top targets, buy and sell offsets, tax, flip budget, pair target, spread limit, queue check, and turbo cycle in the control panel. Numeric values open a type-or-slide editor.</p>
+          </details>
+          <details>
+            <summary>What is your refund policy?</summary>
+            <p><strong>All sales are final. No refunds, except where the law requires one.</strong> BazaarSolved is a digital product with a download and mod access delivered right after payment through your dashboard. Read the requirements, pre-release notice, and ban warning before you buy. If delivery fails, contact support first so we can fix it. A chargeback or dispute disables access while it is reviewed. See the <a href="terms.html#refunds">refund policy</a> for details and any refund rights your local law requires.</p>
+          </details>
+          <details>
+            <summary>How do I get the mod and unlock access?</summary>
+            <p>Create an account or sign in on the <a href="dashboard.html">dashboard</a> with your email, password, and Minecraft Java username. Accept the warnings and terms, then pay through Stripe Checkout. You return to your dashboard to download the jar, and your Minecraft username is whitelisted automatically. Changed your Minecraft username? Update it in the dashboard so your access moves to the new name; one license covers one username. Forgot your password? Use the Forgot password link on the dashboard to request a one-time reset link by email. If you need help, see <a href="terms.html#contact">contact and support</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="cta-band card reveal">
+          <div>
+            <p class="kicker">Ready when you are</p>
+            <h2>Stop watching your orders. <span class="grad">Start solving them.</span></h2>
+          </div>
+          <button class="btn btn-primary btn-lg" type="button" data-checkout>Get BazaarSolved</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="BazaarSolved top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="#08110c" stroke="rgba(43,255,136,.45)"></rect>
+              <path d="M9 25.5 L16.2 18.3 L20.6 22.4 L29 12.5" fill="none" stroke="#2bff88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M24.2 12.5 H29 V17.3" fill="none" stroke="#2bff88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="brand-copy"><span class="brand-name">BazaarSolved</span><span class="brand-sub">Your Bazaar, solved.</span></span>
+        </a>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#inside">Inside</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="terms.html#terms">Terms</a>
+          <a href="terms.html#refunds">Refunds</a>
+          <a href="terms.html#privacy">Privacy</a>
+          <a href="terms.html#contact">Contact</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        BazaarSolved is a client-side Fabric mod for Hypixel SkyBlock. Automation breaks Hypixel rules and can get your account banned. Use macro, flipper, and death sync features only in your own sandbox. This is a pre-release build; some flows still need in-game testing. Not affiliated with Hypixel, Mojang, or Microsoft. Preview numbers on this page are illustrative.
+      </p>
+      <p class="copyright">© 2026 BazaarSolved. All rights reserved.</p>
+    </footer>
+
+
+    <script src="site-config.js"></script>
+    <script src="commerce.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
